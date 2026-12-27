@@ -1,0 +1,117 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  @apply antialiased scroll-smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @apply bg-surface font-sans text-[15px] text-ink-800;
+  overflow-x: hidden;
+}
+
+::selection {
+  @apply bg-brand-100 text-brand-900;
+}
+
+/* Global heading styles */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-ink-900;
+  }
+}
+
+/* Sinhala typography */
+.sinhala {
+  font-family: 'Noto Sans Sinhala', 'Segoe UI', sans-serif;
+  font-size: 0.94em;
+  line-height: 1.75;
+  font-weight: 400;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+h1 .sinhala,
+h2 .sinhala,
+h3 .sinhala,
+h4 .sinhala,
+h5 .sinhala,
+h6 .sinhala {
+  font-size: 0.82em;
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+button .sinhala,
+a .sinhala {
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+/* Prevent horizontal overflow */
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+* {
+  min-width: 0;
+}
+
+/* Accessible focus treatment */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: none !important;
+  box-shadow: theme('boxShadow.focus');
+}
+
+@layer components {
+  /* Page container */
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Data tables */
+  .table-container {
+    @apply overflow-x-auto rounded-xl border border-ink-200 bg-card shadow-card;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tbl {
+    @apply w-full text-left text-sm;
+  }
+
+  .tbl thead {
+    @apply bg-ink-50/80;
+  }
+
+  .tbl th {
+    @apply whitespace-nowrap px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-ink-500;
+  }
+
+  .tbl td {
+    @apply px-4 py-3 align-middle text-ink-700;
+  }
+
+  .tbl tbody tr {
+    @apply border-t border-ink-100 transition-colors hover:bg-brand-50/30;
+  }
+
+  /* Public page section spacing */
+  .section-pad {
+    @apply py-14 md:py-20;
+  }
+}
